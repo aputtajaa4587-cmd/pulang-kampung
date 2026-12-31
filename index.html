@@ -698,4 +698,8 @@ function atur(){const pilih=(judul,k,opsi)=>[judul+': '+(opsi.find(o=>o[1]===SET
  layar('Pengaturan',[pilih('Suara','vol',[['Penuh',1],['Sedang',.5],['Kecil',.2],['Mati',0]]),pilih('Grafik','gfx',[['Tinggi',2],['Sedang',1],['Rendah',0]]),pilih('Ukuran tombol','ukur',[['Normal',1],['Besar',1.2],['Kecil',.8]]),pilih('Tombol','pekat',[['Jelas',1],['Transparan',.5]]),pilih('Posisi gas','balik',[['Kanan',0],['Kiri',1]]),['Kembali',menu]])}
 const menu0=menu;menu=function(){menu0();const b=document.createElement('button');b.textContent='Pengaturan';b.onclick=atur;$('mn').append(b)};
 terap();
+// layar penuh di sentuhan pertama (browser melarang tanpa sentuhan)
+for(const[n,c]of[['mobile-web-app-capable','yes'],['apple-mobile-web-app-capable','yes']]){const m=document.createElement('meta');m.name=n;m.content=c;document.head.append(m)}
+function layarPenuh(){const d=document.documentElement,f=d.requestFullscreen||d.webkitRequestFullscreen;if(f&&!(document.fullscreenElement||document.webkitFullscreenElement))try{f.call(d)?.catch(()=>{})}catch(e){}}
+addEventListener('click',layarPenuh,true);addEventListener('touchend',layarPenuh,true);
 </script></body></html>
